@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claviers - TechShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reset et Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0F172A;
+            --secondary-color: #1E293B;
+            --accent-color: #3B82F6;
+            --success-color: #10B981;
+            --text-white: #FFFFFF;
+            --text-gray: #64748B;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .menu a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+            padding: 8px 12px;
+        }
+
+        .menu a:hover {
+            color: var(--accent-color);
+        }
+
+        .menu a.active {
+            color: var(--accent-color);
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 8px;
+        }
+
+        /* Header */
+        .header {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--text-white) 0%, #93C5FD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #CBD5E1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Filtres */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: 'Poppins', sans-serif;
+            padding: 10px 24px;
+            background: var(--card-bg);
+            border: 2px solid #E2E8F0;
+            border-radius: 25px;
+            color: var(--primary-color);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: var(--text-white);
+            border-color: var(--accent-color);
+        }
+
+        /* Grid de produits */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        /* Carte produit */
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--success-color);
+            color: var(--text-white);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 5;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #F1F5F9;
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            min-height: 50px;
+        }
+
+        .category {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .old-price {
+            color: var(--text-gray);
+            text-decoration: line-through;
+            font-size: 0.9rem;
+        }
+
+        .new-price {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-color);
+            color: var(--text-white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--text-white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 80px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                display: none;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">TechShop</a>
+            <ul class="menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="souris.html">Souris</a></li>
+                <li><a href="clavier.html" class="active">Claviers</a></li>
+                <li><a href="casque.html">Casques</a></li>
+                <li><a href="ecran.html">Écrans</a></li>
+                <li><a href="accessoires.html">Accessoires</a></li>
+                <li class="nav-item">
+                    <a href="panier.html" class="nav-link cart-link">
+                        <span class="cart-icon">🛒</span>
+                       
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>⌨️ Claviers Mécaniques & Membranes</h1>
+        <p>Des claviers pour gamers et professionnels - <span id="product-count"></span> modèles disponibles</p>
+    </header>
+
+    <!-- Filtres -->
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active">Tous</button>
+        </div>
+
+        <!-- Grid de produits (généré automatiquement) -->
+        <div class="products-grid" id="products-container"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 TechShop - Tous droits réservés</p>
+    </footer>
+
+    <script>
+        // ========================================
+        // 🎯 MODIFIEZ VOS CLAVIERS ICI
+        // ========================================
+        const produits = [
+            {
+                nom: "ATTACK SHARK X68 HE",
+                categorie: "Clavier Mécanique",
+                prix: 112,
+                prixAncien: 149,
+                badge: "-25%",
+                image: "clavier/attack_shark_keyboard.webp"
+            },
+            {
+                nom: "Razer BlackWidow V4 Pro",
+                categorie: "Clavier Mécanique",
+                prix: 139,
+                image: "clavier/clavier1.png"
+            },
+            {
+                nom: "Corsair K100 RGB",
+                categorie: "Clavier Mécanique",
+                prix: 169,
+                image: "clavier/clavier2.png"
+            },
+            {
+                nom: "SteelSeries Apex Pro",
+                categorie: "Clavier Mécanique",
+                prix: 229,
+                badge: "Top Vente",
+                image: "clavier/clavier3.webp"
+            },
+            {
+                nom: "Razer Huntsman V2 Analog",
+                categorie: "Clavier Mécanique",
+                prix: 199,
+                image: "clavier/clavier4.png"
+            },
+            {
+                nom: "Razer Huntsman V3 Pro",
+                categorie: "Clavier Mécanique",
+                prix: 109,
+                image: "clavier/clavier5.png"
+            },
+            {
+                nom: "Corsair K70 Pro TKL",
+                categorie: "Clavier Mécanique",
+                prix: 129,
+                badge: "Nouveau",
+                image: "clavier/clavier6.avif"
+            },
+            {
+                nom: "Razer DeathStalker V2 Pro",
+                categorie: "Clavier Mécanique",
+                prix: 89,
+                image: "clavier/clavier7.png"
+            },
+            {
+                nom: "Corsair K65 Plus Wireless",
+                categorie: "Clavier Mécanique",
+                prix: 199,
+                image: "clavier/clavier8.avif"
+            },
+            {
+                nom: "Razer BlackWidow V4 75%",
+                categorie: "Clavier Mécanique",
+                prix: 119,
+                prixAncien: 149,
+                badge: "-20%",
+                image: "clavier/clavier9.png"
+            },
+            {
+                nom: "Corsair K70 Pro Mini",
+                categorie: "Clavier Mécanique",
+                prix: 179,
+                image: "clavier/clavier10.avif"
+            },
+            {
+                nom: "Logitech G915 TKL",
+                categorie: "Clavier Mécanique",
+                prix: 139,
+                image: "clavier/clavier11.png"
+            },
+            {
+                nom: "Anne Pro 2",
+                categorie: "Clavier Mécanique",
+                prix: 79,
+                image: "clavier/clavier12.webp"
+            },
+            {
+                nom: "ASUS ROG Strix Scope II 96 Wireless",
+                categorie: "Clavier Mécanique",
+                prix: 89,
+                image: "clavier/clavier13.png"
+            },
+            {
+                nom: "ASUS ROG Azoth Extreme",
+                categorie: "Clavier Mécanique",
+                prix: 69,
+                prixAncien: 99,
+                badge: "Promo",
+                image: "clavier/clavier14.png"
+            },
+            {
+                nom: "Roccat Vulcan II Max",
+                categorie: "Clavier Mécanique",
+                prix: 159,
+                image: "clavier/clavier15.webp"
+            },
+            {
+                nom: "Corsair K55 RGB Pro",
+                categorie: "Clavier Mécanique",
+                prix: 79,
+                image: "clavier/clavier16.png"
+            },
+            {
+                nom: "HyperX Alloy Rise",
+                categorie: "Clavier Mécanique",
+                prix: 169,
+                image: "clavier/clavier17.webp"
+            },
+            {
+                nom: "HyperX Alloy Origins",
+                categorie: "Clavier Mécanique",
+                prix: 149,
+                image: "clavier/clavier18.webp"
+            },
+            {
+                nom: "Logitech G513",
+                categorie: "Clavier Mécanique",
+                prix: 129,
+                image: "clavier/clavier19.png"
+            },
+            {
+                nom: "Razer Ornata V3",
+                categorie: "Clavier Mécanique",
+                prix: 139,
+                badge: "Nouveau",
+                image: "clavier/clavier20.png"
+            },
+            {
+                nom: "Wooting 60HE",
+                categorie: "Clavier Mécanique",
+                prix: 119,
+                image: "clavier/clavier21.png"
+            },
+            {
+                nom: "Coolermaster",
+                categorie: "Clavier Mécanique",
+                prix: 139,
+                image: "clavier/clavier22.jpg"
+            },
+            {
+                nom: "G-Lab Keyz",
+                categorie: "Clavier Mécanique",
+                prix: 179,
+                image: "clavier/clavier23.webp"
+            },
+            {
+                nom: "Roccat Vulcan TKL",
+                categorie: "Clavier Mécanique",
+                prix: 99,
+                image: "clavier/clavier24.png"
+            },
+            {
+                nom: "Corsair K100 Air Wireless",
+                categorie: "Clavier Mécanique",
+                prix: 189,
+                badge: "Top",
+                image: "clavier/clavier25.avif"
+            }
+        ];
+
+        // ========================================
+        // 🤖 CODE AUTOMATIQUE
+        // ========================================
+        function genererProduits() {
+            const container = document.getElementById('products-container');
+            const compteur = document.getElementById('product-count');
+            
+            compteur.textContent = produits.length;
+            
+            produits.forEach(produit => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                const badgeHTML = produit.badge ? `<div class="badge">${produit.badge}</div>` : '';
+                const prixAncienHTML = produit.prixAncien 
+                    ? `<span class="old-price">${produit.prixAncien}€</span>` 
+                    : '';
+                
+                card.innerHTML = `
+                    ${badgeHTML}
+                    <img src="${produit.image}" alt="${produit.nom}">
+                    <div class="product-info">
+                        <h3>${produit.nom}</h3>
+                        <p class="category">${produit.categorie}</p>
+                        <div class="price">
+                            ${prixAncienHTML}
+                            <span class="new-price">${produit.prix}€</span>
+                        </div>
+                        <button class="btn" onclick="event.stopPropagation(); addToCartQuick('${produit.nom.replace(/'/g, "\\'")}', '${produit.categorie}', ${produit.prix}, '${produit.image}', ${produit.prixAncien || 0}, '${produit.badge || ''}')">Ajouter au panier</button>
+                    </div>
+                `;
+                
+                // Rendre la carte cliquable
+                card.onclick = function() {
+                    openProductDetail(produit);
+                };
+                
+                container.appendChild(card);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', genererProduits);
+
+        // Ouvrir la page de détails
+        function openProductDetail(produit) {
+            const url = `product-detail.html?nom=${encodeURIComponent(produit.nom)}&categorie=${encodeURIComponent(produit.categorie)}&prix=${produit.prix}&prixAncien=${produit.prixAncien || 0}&badge=${encodeURIComponent(produit.badge || '')}&image=${encodeURIComponent(produit.image)}`;
+            window.location.href = url;
+        }
+
+        // Ajouter rapidement au panier
+        function addToCartQuick(nom, categorie, prix, image, prixAncien, badge) {
+            const cartItem = {
+                nom: nom,
+                categorie: categorie,
+                prix: prix,
+                image: image,
+                prixAncien: prixAncien,
+                badge: badge,
+                quantite: 1,
+                total: prix
+            };
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingIndex = cart.findIndex(item => item.nom === nom);
+            
+            if (existingIndex !== -1) {
+                cart[existingIndex].quantite += 1;
+                cart[existingIndex].total = cart[existingIndex].prix * cart[existingIndex].quantite;
+            } else {
+                cart.push(cartItem);
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert('✓ Produit ajouté au panier !');
+        }
+    </script>
+</body>
+</html>

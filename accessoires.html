@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessoires - TechShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reset et Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0F172A;
+            --secondary-color: #1E293B;
+            --accent-color: #3B82F6;
+            --success-color: #10B981;
+            --text-white: #FFFFFF;
+            --text-gray: #64748B;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .menu a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+            padding: 8px 12px;
+        }
+
+        .menu a:hover {
+            color: var(--accent-color);
+        }
+
+        .menu a.active {
+            color: var(--accent-color);
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 8px;
+        }
+
+        /* Header */
+        .header {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--text-white) 0%, #93C5FD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #CBD5E1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Filtres */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: 'Poppins', sans-serif;
+            padding: 10px 24px;
+            background: var(--card-bg);
+            border: 2px solid #E2E8F0;
+            border-radius: 25px;
+            color: var(--primary-color);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: var(--text-white);
+            border-color: var(--accent-color);
+        }
+
+        /* Grid de produits */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        /* Carte produit */
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--success-color);
+            color: var(--text-white);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 5;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #F1F5F9;
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            min-height: 50px;
+        }
+
+        .category {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .old-price {
+            color: var(--text-gray);
+            text-decoration: line-through;
+            font-size: 0.9rem;
+        }
+
+        .new-price {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-color);
+            color: var(--text-white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--text-white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 80px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                display: none;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">TechShop</a>
+            <ul class="menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="souris.html">Souris</a></li>
+                <li><a href="clavier.html">Claviers</a></li>
+                <li><a href="casque.html">Casques</a></li>
+                <li><a href="ecran.html">Écrans</a></li>
+                <li><a href="accessories.html" class="active">Accessoires</a></li>
+                <li class="nav-item">
+                    <a href="panier.html" class="nav-link cart-link">
+                        <span class="cart-icon">🛒</span>
+                       
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>🔌 Accessoires PC & Gaming</h1>
+        <p>Complétez votre setup gaming - <span id="product-count"></span> produits disponibles</p>
+    </header>
+
+    <!-- Filtres -->
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active">Tous</button>
+        </div>
+
+        <!-- Grid de produits (généré automatiquement) -->
+        <div class="products-grid" id="products-container"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 TechShop - Tous droits réservés</p>
+    </footer>
+
+    <script>
+        // ========================================
+        // 🎯 MODIFIEZ VOS ACCESSOIRES ICI
+        // ========================================
+        const produits = [
+            {
+                nom: "DXRacer Air Gaming Chair",
+                categorie: "accessoires PC",
+                prix: 79,
+                image: "https://i5.walmartimages.com/seo/DXRacer-Ergonomic-Mesh-Chair-Gaming-Chair-Office-Chair-Air-D7200-White-and-Cyan_e652cfc5-414d-4793-b842-ef077bbed7f6.a6e438f09104f7f54c4872fc609c95a6.jpeg"
+            },
+            {
+                nom: "Logitech G29 Driving Force Racing Wheel",
+                categorie: "accessoires PC",
+                prix: 35,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnBqypORbX2LtbFgmCvhMnilwxp9kIUYVzqA&s"
+            },
+            {
+                nom: "Oculus Quest 2 VR Headset",
+                categorie: "accessoires PC",
+                prix: 59,
+                badge: "RGB",
+                image: "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iWggJV48po78/v0/-1x-1.webp"
+            },
+            {
+                nom: "8BitDo Pro 2 Bluetooth Controller",
+                categorie: "accessoires PC",
+                prix: 45,
+                image: "https://m.media-amazon.com/images/I/61wnxkktl5L.jpg"
+            },
+            {
+                nom: "Elgato Wave 3 USB Microphone",
+                categorie: "accessoires PC",
+                prix: 159,
+                image: "https://www.geekzonedz.com/4121-large_default/-elgato-wave3.jpg"
+            },
+            {
+                nom: "Logitech C920 HD Pro Webcam",
+                categorie: "accessoires PC",
+                prix: 19,
+                image: "https://www.geekzonedz.com/4393-large_default/logitech-webcam-c920-pro-hd-refresh.jpg"
+            },
+            {
+                nom: "Anker 4_Port USB 3.0 Hub",
+                categorie: "accessoires PC",
+                prix: 69,
+                badge: "RGB",
+                image: "https://proxima.market/wp-content/uploads/2024/10/ANKER-4-PORT-ULTRA-SLIM-USB2.webp"
+            },
+            {
+                nom: "HyperX FURY S Pro XXL Mouse Pad",
+                categorie: "accessoires PC",
+                prix: 129,
+                badge: "Pro Streaming",
+                image: "https://row.hyperx.com/cdn/shop/products/hyperx_fury_s_gaming_mouse_pad_speed_edition_cloth_xl_2_angle.jpg?v=1662421091&width=1946"
+            },
+            {
+                nom: "Thrustmaster T300RS Racing Wheel",
+                categorie: "accessoires PC",
+                prix: 159,
+                image: "https://support.thrustmaster.com/wp-content/uploads/t300rs.jpg"
+            },
+            {
+                nom: "Playseat Challenge Gaming Chair",
+                categorie: "accessoires PC",
+                prix: 44,
+                prixAncien: 59,
+                badge: "-25%",
+                image: "https://webcdn.playseatstore.com/convert?type=auto&stripmeta=true&url=https%3A%2F%2Ftest-pimcore.hellotv.nl%2F%2FPlayseat%2FGaming-chairs-PSS%2FRacing%2FRally-GT%2Fplayseat-challenge-black-actifit-racing-seat-front-angle-view-logitech-1920x1080.png&extend=background&background=rgb(0%2C0%2C0%2C0)"
+            },
+            {
+                nom: "Razer Wolverine V2 Controller",
+                categorie: "accessoires PC",
+                prix: 69,
+                image: "https://dl.razerzone.com/src/6309/6309-1-en-v1.png"
+            },
+            {
+                nom: "Fanatec CSL Elite Racing Wheel",
+                categorie: "accessoires PC",
+                prix: 79,
+                image: "https://m.media-amazon.com/images/I/71Yqcn1G5VL._AC_SL1500_.jpg"
+            },
+            {
+                nom: "SteelSeries QcK XXL Mouse Pad",
+                categorie: "accessoires PC",
+                prix: 299,
+                badge: "Premium",
+                image: "https://www.digitecdz.com/wp-content/uploads/2024/05/LD0003063442_2.jpg"
+            },
+            {
+                nom: "Elgato Stream Deck 15_key",
+                categorie: "accessoires PC",
+                prix: 29,
+                image: "https://m.media-amazon.com/images/I/61gtdFnK+UL._AC_UF894,1000_QL80_.jpg"
+            },
+            {
+                nom: "Ugreen USB 3.0 Hub 4_Ports",
+                categorie: "accessoires PC",
+                prix: 199,
+                badge: "RGB",
+                image: "https://www.ruepc.com/wp-content/uploads/2024/07/UGREEN-10915.jpg"
+            },
+            {
+                nom: "HTC Vive Pro 2 VR Headset",
+                categorie: "accessoires PC",
+                prix: 399,
+                image: "https://m.media-amazon.com/images/I/61NDZ1R7gmL._AC_UF350,350_QL80_.jpg"
+            },
+            {
+                nom: "Playseat Podium Racing Chair",
+                categorie: "accessoires PC",
+                prix: 169,
+                image: "https://image.coolblue.nl/max/700xauto/products/2098242"
+            },
+            {
+                nom: "Razer Tartarus V2 Gaming Keypad",
+                categorie: "accessoires PC",
+                prix: 25,
+                badge: "Nouveau",
+                image: "https://assets.razerzone.com/eeimages/support/products/1255/1255_tartarus_v2.png"
+            },
+            {
+                nom: "Elgato Facecam 1080p Webcam",
+                categorie: "accessoires PC",
+                prix: 19,
+                image: "https://m.media-amazon.com/images/I/61QmkJZcZXL.jpg"
+            },
+            {
+                nom: "Logitech Gamepad F310",
+                categorie: "accessoires PC",
+                prix: 279,
+                prixAncien: 349,
+                badge: "Promo",
+                image: "https://m.media-amazon.com/images/I/61kciisb-NL._AC_SL1500_.jpg"
+            },
+            {
+                nom: "SteelSeries QcK Hard Gaming Mouse Pad",
+                categorie: "accessoires PC",
+                prix: 49,
+                image: "https://m.media-amazon.com/images/I/31Y9h7PwkAL._AC_UF1000,1000_QL80_.jpg"
+            },
+            {
+                nom: "Hori Racing Wheel Apex",
+                categorie: "accessoires PC",
+                prix: 12,
+                image: "https://gameshopdz.com/wp-content/uploads/2024/08/6-1.png"
+            },
+            {
+                nom: "Xbox Wireless Controller",
+                categorie: "accessoires PC",
+                prix: 89,
+                badge: "RGB",
+                image: "https://www.maxframe.dz/gla-adminer/uploads/image/6798D194013AB.jpg"
+            },
+            {
+                nom: "Elgato 4K PRO Capture Card",
+                categorie: "accessoires PC",
+                prix: 99,
+                image: "https://res.cloudinary.com/elgato-pwa/image/upload/q_auto,f_auto/v1704723871/Products/10GBK9901/ATF/4K_Pro_ATF_Desktop.jpg"
+            },
+            {
+                nom: "USB Headset Stand with RGB Lighting",
+                categorie: "accessoires PC",
+                prix: 199,
+                image: "https://m.media-amazon.com/images/I/71g1H5I1ofL.jpg"
+            },
+            {
+                nom: "Adjustable Monitor Arm Stand",
+                categorie: "accessoires PC",
+                prix: 39,
+                badge: "Top Vente",
+                image: "https://media.startech.com/cms/products/gallery_large/armdualpivot.main.jpg"
+            }
+        ];
+
+        // ========================================
+        // 🤖 CODE AUTOMATIQUE
+        // ========================================
+        function genererProduits() {
+            const container = document.getElementById('products-container');
+            const compteur = document.getElementById('product-count');
+            
+            compteur.textContent = produits.length;
+            
+            produits.forEach(produit => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                const badgeHTML = produit.badge ? `<div class="badge">${produit.badge}</div>` : '';
+                const prixAncienHTML = produit.prixAncien 
+                    ? `<span class="old-price">${produit.prixAncien}€</span>` 
+                    : '';
+                
+                card.innerHTML = `
+                    ${badgeHTML}
+                    <img src="${produit.image}" alt="${produit.nom}">
+                    <div class="product-info">
+                        <h3>${produit.nom}</h3>
+                        <p class="category">${produit.categorie}</p>
+                        <div class="price">
+                            ${prixAncienHTML}
+                            <span class="new-price">${produit.prix}€</span>
+                        </div>
+                        <button class="btn" onclick="event.stopPropagation(); addToCartQuick('${produit.nom.replace(/'/g, "\\'")}', '${produit.categorie}', ${produit.prix}, '${produit.image}', ${produit.prixAncien || 0}, '${produit.badge || ''}')">Ajouter au panier</button>
+                    </div>
+                `;
+                
+                // Rendre la carte cliquable
+                card.style.cursor = 'pointer';
+                card.onclick = function() {
+                    openProductDetail(produit);
+                };
+                
+                container.appendChild(card);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', genererProduits);
+
+        // Ouvrir la page de détails
+        function openProductDetail(produit) {
+            const url = `product-detail.html?nom=${encodeURIComponent(produit.nom)}&categorie=${encodeURIComponent(produit.categorie)}&prix=${produit.prix}&prixAncien=${produit.prixAncien || 0}&badge=${encodeURIComponent(produit.badge || '')}&image=${encodeURIComponent(produit.image)}`;
+            window.location.href = url;
+        }
+
+        // Ajouter rapidement au panier
+        function addToCartQuick(nom, categorie, prix, image, prixAncien, badge) {
+            const cartItem = {
+                nom: nom,
+                categorie: categorie,
+                prix: prix,
+                image: image,
+                prixAncien: prixAncien,
+                badge: badge,
+                quantite: 1,
+                total: prix
+            };
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingIndex = cart.findIndex(item => item.nom === nom);
+            
+            if (existingIndex !== -1) {
+                cart[existingIndex].quantite += 1;
+                cart[existingIndex].total = cart[existingIndex].prix * cart[existingIndex].quantite;
+            } else {
+                cart.push(cartItem);
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert('✓ Produit ajouté au panier !');
+        }
+    </script>
+</body>
+</html>

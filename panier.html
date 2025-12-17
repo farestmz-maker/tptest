@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier - TechShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0F172A;
+            --secondary-color: #1E293B;
+            --accent-color: #3B82F6;
+            --success-color: #10B981;
+            --danger-color: #DC2626;
+            --text-white: #FFFFFF;
+            --text-gray: #64748B;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .back-btn {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            color: var(--accent-color);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        /* Header */
+        .header {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-white);
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #CBD5E1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+        }
+
+        /* Section panier */
+        .cart-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .empty-cart {
+            background: var(--card-bg);
+            padding: 60px 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-cart h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .empty-cart p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            padding: 12px 30px;
+            background: var(--accent-color);
+            color: var(--text-white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+        }
+
+        /* Carte produit dans le panier */
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 20px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .cart-item:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cart-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #F1F5F9;
+        }
+
+        .item-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .item-details h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .item-details .category {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .item-badge {
+            display: inline-block;
+            background: var(--success-color);
+            color: var(--text-white);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .item-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-right: 8px;
+        }
+
+        .item-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #F1F5F9;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: var(--card-bg);
+            color: var(--primary-color);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background: var(--accent-color);
+            color: var(--text-white);
+        }
+
+        .quantity-display {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .remove-btn {
+            background: var(--danger-color);
+            color: var(--text-white);
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .remove-btn:hover {
+            background: #B91C1C;
+            transform: translateY(-2px);
+        }
+
+        .item-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: right;
+        }
+
+        /* Résumé de commande */
+        .order-summary {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+        }
+
+        .order-summary h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .summary-total {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #E2E8F0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .summary-total .total-label {
+            color: var(--primary-color);
+        }
+
+        .summary-total .total-value {
+            color: var(--accent-color);
+        }
+
+        .promo-code {
+            margin: 20px 0;
+        }
+
+        .promo-code input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .promo-code input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .btn-promo {
+            width: 100%;
+            padding: 10px;
+            background: #F1F5F9;
+            color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-promo:hover {
+            background: #E2E8F0;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-color);
+            color: var(--text-white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+
+        .btn-checkout:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-clear {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: var(--danger-color);
+            border: 2px solid var(--danger-color);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .btn-clear:hover {
+            background: var(--danger-color);
+            color: var(--text-white);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+
+            .cart-item {
+                grid-template-columns: 100px 1fr;
+                gap: 15px;
+            }
+
+            .item-actions {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+                padding: 15px;
+            }
+
+            .cart-item img {
+                height: 80px;
+            }
+
+            .item-details h3 {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Animation d'entrée */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cart-item {
+            animation: slideIn 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">TechShop</a>
+            <a href="javascript:history.back()" class="back-btn">← Continuer vos achats</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>🛒 Votre Panier</h1>
+        <p id="cart-count">0 article(s)</p>
+    </header>
+
+    <!-- Container principal -->
+    <div class="container">
+        <!-- Section des produits -->
+        <div class="cart-section" id="cart-container">
+            <!-- Les produits seront générés ici -->
+        </div>
+
+        <!-- Résumé de commande -->
+        <div class="order-summary">
+            <h2>Résumé de commande</h2>
+            
+            <div class="summary-row">
+                <span class="summary-label">Sous-total</span>
+                <span class="summary-value" id="subtotal">0€</span>
+            </div>
+            
+            <div class="summary-row">
+                <span class="summary-label">Livraison</span>
+                <span class="summary-value" id="shipping">Gratuite</span>
+            </div>
+            
+            <div class="summary-row">
+                <span class="summary-label">Réduction</span>
+                <span class="summary-value" id="discount">-0€</span>
+            </div>
+            
+            <div class="summary-total">
+                <span class="total-label">Total</span>
+                <span class="total-value" id="cart-total">0€</span>
+            </div>
+
+            <div class="promo-code">
+                <input type="text" id="promo-input" placeholder="Code promo">
+                <button class="btn-promo" onclick="applyPromo()">Appliquer</button>
+            </div>
+
+            <button class="btn-checkout" onclick="checkout()">
+                Passer la commande
+            </button>
+            
+            <button class="btn-clear" onclick="clearCart()">
+                Vider le panier
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let discount = 0;
+
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cart-container');
+            container.innerHTML = '';
+
+            // Si le panier est vide
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h2>Votre panier est vide</h2>
+                        <p>Découvrez nos produits et ajoutez-les à votre panier</p>
+                        <a href="index.html" class="btn-primary">Commencer vos achats</a>
+                    </div>
+                `;
+                updateSummary(0);
+                return;
+            }
+
+            let subtotal = 0;
+
+            // Générer les cartes produits
+            cart.forEach((item, index) => {
+                const itemTotal = item.prix * item.quantite;
+                subtotal += itemTotal;
+
+                const badgeHTML = item.badge ? `<span class="item-badge">${item.badge}</span>` : '';
+                const oldPriceHTML = item.prixAncien ? `<span class="old-price">${item.prixAncien}€</span>` : '';
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.nom}">
+                    
+                    <div class="item-details">
+                        <h3>${item.nom}</h3>
+                        <p class="category">${item.categorie}</p>
+                        ${badgeHTML}
+                        <div class="item-price">
+                            ${oldPriceHTML}
+                            ${item.prix}€
+                        </div>
+                    </div>
+                    
+                    <div class="item-actions">
+                        <div class="quantity-control">
+                            <button class="quantity-btn" onclick="changeQuantity(${index}, -1)">−</button>
+                            <span class="quantity-display">${item.quantite}</span>
+                            <button class="quantity-btn" onclick="changeQuantity(${index}, 1)">+</button>
+                        </div>
+                        <div class="item-total">${itemTotal}€</div>
+                        <button class="remove-btn" onclick="removeItem(${index})">🗑️ Supprimer</button>
+                    </div>
+                `;
+                container.appendChild(cartItem);
+            });
+
+            updateSummary(subtotal);
+            updateCartCount(cart.length);
+        }
+
+        function updateSummary(subtotal) {
+            const shipping = subtotal > 100 ? 0 : 5;
+            const discountAmount = (subtotal * discount) / 100;
+            const total = subtotal + shipping - discountAmount;
+
+            document.getElementById('subtotal').textContent = subtotal + '€';
+            document.getElementById('shipping').textContent = shipping === 0 ? 'Gratuite' : shipping + '€';
+            document.getElementById('discount').textContent = discountAmount > 0 ? '-' + discountAmount.toFixed(2) + '€' : '0€';
+            document.getElementById('cart-total').textContent = total.toFixed(2) + '€';
+        }
+
+        function updateCartCount(count) {
+            const totalItems = JSON.parse(localStorage.getItem('cart') || '[]').reduce((sum, item) => sum + item.quantite, 0);
+            document.getElementById('cart-count').textContent = totalItems + ' article' + (totalItems > 1 ? 's' : '');
+        }
+
+        function changeQuantity(index, delta) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart[index].quantite += delta;
+            
+            if (cart[index].quantite < 1) {
+                cart[index].quantite = 1;
+            }
+            
+            cart[index].total = cart[index].prix * cart[index].quantite;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+        }
+
+        function removeItem(index) {
+            if (confirm('Voulez-vous vraiment supprimer cet article ?')) {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                cart.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                loadCart();
+            }
+        }
+
+        function clearCart() {
+            if (confirm('Voulez-vous vraiment vider votre panier ?')) {
+                localStorage.removeItem('cart');
+                discount = 0;
+                loadCart();
+            }
+        }
+
+        function applyPromo() {
+            const promoInput = document.getElementById('promo-input');
+            const code = promoInput.value.toUpperCase().trim();
+            
+            const promoCodes = {
+                'TECH10': 10,
+                'TECH20': 20,
+                'WELCOME': 15,
+                'PROMO25': 25
+            };
+
+            if (promoCodes[code]) {
+                discount = promoCodes[code];
+                alert(`✓ Code promo appliqué ! Vous bénéficiez de ${discount}% de réduction`);
+                promoInput.value = '';
+                loadCart();
+            } else if (code !== '') {
+                alert('❌ Code promo invalide');
+            }
+        }
+
+        function checkout() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cart.length === 0) {
+                alert('Votre panier est vide !');
+                return;
+            }
+
+            const total = document.getElementById('cart-total').textContent;
+            alert(`✓ Commande validée !\n\nMontant total : ${total}\n\nMerci pour votre achat !`);
+            localStorage.removeItem('cart');
+            discount = 0;
+            loadCart();
+        }
+
+        // Charger le panier au démarrage
+        window.addEventListener('DOMContentLoaded', loadCart);
+
+        // Support du code promo avec Enter
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('promo-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    applyPromo();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

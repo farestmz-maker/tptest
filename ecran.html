@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Écrans - TechShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reset et Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0F172A;
+            --secondary-color: #1E293B;
+            --accent-color: #3B82F6;
+            --success-color: #10B981;
+            --text-white: #FFFFFF;
+            --text-gray: #64748B;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .menu a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+            padding: 8px 12px;
+        }
+
+        .menu a:hover {
+            color: var(--accent-color);
+        }
+
+        .menu a.active {
+            color: var(--accent-color);
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 8px;
+        }
+
+        /* Header */
+        .header {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--text-white) 0%, #93C5FD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #CBD5E1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Filtres */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: 'Poppins', sans-serif;
+            padding: 10px 24px;
+            background: var(--card-bg);
+            border: 2px solid #E2E8F0;
+            border-radius: 25px;
+            color: var(--primary-color);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: var(--text-white);
+            border-color: var(--accent-color);
+        }
+
+        /* Grid de produits */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        /* Carte produit */
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--success-color);
+            color: var(--text-white);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 5;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #F1F5F9;
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            min-height: 50px;
+        }
+
+        .category {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .old-price {
+            color: var(--text-gray);
+            text-decoration: line-through;
+            font-size: 0.9rem;
+        }
+
+        .new-price {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-color);
+            color: var(--text-white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--text-white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 80px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                display: none;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">TechShop</a>
+            <ul class="menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="souris.html">Souris</a></li>
+                <li><a href="clavier.html">Claviers</a></li>
+                <li><a href="casque.html">Casques</a></li>
+                <li><a href="ecran.html" class="active">Écrans</a></li>
+                <li><a href="accessoires.html">Accessoires</a></li>
+                <li class="nav-item">
+                    <a href="panier.html" class="nav-link cart-link">
+                        <span class="cart-icon">🛒</span>
+                      
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>🖥️ Écrans PC & Gaming</h1>
+        <p>Moniteurs haute performance - <span id="product-count"></span> modèles disponibles</p>
+    </header>
+
+    <!-- Filtres -->
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active">Tous</button>
+        </div>
+
+        <!-- Grid de produits (généré automatiquement) -->
+        <div class="products-grid" id="products-container"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 TechShop - Tous droits réservés</p>
+    </footer>
+
+    <script>
+        // ========================================
+        // 🎯 MODIFIEZ VOS ÉCRANS ICI
+        // ========================================
+        const produits = [
+            {
+                nom: "Matos Raptor 300Hz",
+                categorie: 'ecran gaming ',
+                prix: 479,
+                prixAncien: 599,
+                badge: "-20%",
+                image: "ecran/matos.png"
+            },
+            {
+                nom: "Samsung Odyssey G5",
+                categorie: 'ecran gaming',
+                prix: 329,
+                image: "https://m.media-amazon.com/images/I/61Lb5JbFxML._AC_SL1000_.jpg"
+            },
+            {
+                nom: "LG 27GP850-B",
+                categorie: 'ecran gaming',
+                prix: 799,
+                badge: "4K Premium",
+                image: "https://media.us.lg.com/transform/ecomm-PDPGallery-1100x730/04d4b1f0-5ceb-430d-bb9d-3fa3f594a27f/md08000370-Z-02-jpg?io=transform:fill,width:1536"
+            },
+            {
+                nom: "ASUS TUF Gaming VG27AQ",
+                categorie: 'ecran gaming',
+                prix: 399,
+                image: "https://www.chinformatique.dz/wp-content/uploads/2024/09/LD0005748142_1-removebg-preview.png"
+            },
+            {
+                nom: "MSI Optix MPG341CQR",
+                categorie: 'ecran gaming',
+                prix: 449,
+                image: "https://m.media-amazon.com/images/I/817L8Mk0RVL._AC_UF1000,1000_QL80_.jpg"
+            },
+            {
+                nom: "Alienware AW2725DF",
+                categorie: 'ecran gaming',
+                prix: 549,
+                badge: "UltraWide",
+                image: "https://m.media-amazon.com/images/I/71Ffs81KPQL.jpg"
+            },
+            {
+                nom: "Alienware AW3225QF QD-OLED",
+                categorie: 'ecran gaming',
+                prix: 499,
+                badge: "E-Sport",
+                image: "https://m.media-amazon.com/images/I/71reMUJfCqL._AC_SL1500_.jpg"
+            },
+            {
+                nom: "AOC CQ27G2",
+                categorie: 'ecran gaming',
+                prix: 279,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzEjjLMyiZ7B5ZTeuyoLISIbSsyRTYrNz_pA&s"
+            },
+            {
+                nom: "MSI Optix MAG274QRF",
+                categorie: 'ecran gaming',
+                prix: 429,
+                image: "https://asset.msi.com/resize/image/global/product/product_1609380485465e07f5a2b6d0df06835ad024a32e73.png62405b38c58fe0f07fcef2367d8a9ba1/380.png"
+            },
+            {
+                nom: "ASUS ROG Strix XG27ACS",
+                categorie: 'ecran gaming',
+                prix: 449,
+                prixAncien: 529,
+                badge: "-15%",
+                image: "https://campusinformatique.com/wp-content/uploads/2024/05/ASUS-ROG-STRIX-XG27ACS-W.jpg"
+            },
+            {
+                nom: "ASUS ROG Swift PG27AQN",
+                categorie: 'ecran gaming',
+                prix: 379,
+                image: "https://admin-info.dz/wp-content/uploads/2025/03/imageedit_1_9428458939.png"
+            },
+            {
+                nom: "Gigabyte M27QX",
+                categorie: 'ecran gaming',
+                prix: 999,
+                badge: "Nouveau",
+                image: "https://m.media-amazon.com/images/I/71AZi0FMQlL.jpg"
+            },
+            {
+                nom: "ViewSonic Elite XG270QG",
+                categorie: 'ecran gaming',
+                prix: 449,
+                image: "https://www.viewsonic.com/media/catalog/product/cache/aaffb233f08ae4303d28a6f089c7c9ac/x/g/xg270qg_front_hires_4.png"
+            },
+            {
+                nom: "BenQ Mobiuz EX2710U",
+                categorie: 'ecran gaming',
+                prix: 699,
+                image: "https://image.benq.com/is/image/benqco/1-ex2710u-front-high?$ResponsivePreset$"
+            },
+            {
+                nom: "Lenovo Legion R34-30",
+                categorie: 'ecran gaming',
+                prix: 1199,
+                badge: "UltraWide",
+                image: "https://p2-ofp.static.pub/ShareResource/na/products/gaming/560x450/lenovo-legion-r34-30-monitor-facing-right.png"
+            },
+            {
+                nom: "Philips Evnia 25M2N3200U",
+                categorie: 'ecran gaming',
+                prix: 529,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIK-okuUECAOAZcT2ZL1oX87-OPhCdYrm6Zw&s"
+            },
+            {
+                nom: "ASUS ROG Strix XG438Q",
+                categorie: 'ecran gaming',
+                prix: 399,
+                image: "https://dlcdnwebimgs.asus.com/gain/C1DD0492-DBC6-4D01-B042-DA6B2D8B9341"
+            },
+            {
+                nom: "Corsair Xeneon 32UHD144",
+                categorie: 'ecran gaming',
+                prix: 649,
+                badge: "Top Vente",
+                image: "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Monitors/CM-9020006/XENEON_32UHD144-A_Gaming_Monitor_17.webp"
+            },
+            {
+                nom: "Sony Inzone M9",
+                categorie: 'ecran gaming',
+                prix: 429,
+                image: "https://i5.walmartimages.com/seo/Sony-27-INZONE-M9-4K-HDR-144Hz-Gaming-Monitor-with-NVIDIA-G-SYNC-2022_938baab1-e0b1-41af-9f5d-80533cdfa695.0714313debe1b62cba1b554775da5e4c.jpeg"
+            },
+            {
+                nom: "LG UltraGear 32GS95UE",
+                categorie: 'ecran gaming',
+                prix: 449,
+                prixAncien: 549,
+                badge: "Promo",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfB5GK8IrJLN0OmY4xzMq-g4om8IydfrULhQ&s"
+            },
+            {
+                nom: "Samsung Odyssey G9 G95SC",
+                categorie: 'ecran gaming',
+                prix: 379,
+                image: "https://runinformatique.re/1991-large_default/ecran-samsung-odyssey-g9-g95sc.jpg"
+            },
+            {
+                nom: "ASUS TUF Gaming VG289Q1A",
+                categorie: 'ecran gaming',
+                prix: 329,
+                image: "https://dlcdnwebimgs.asus.com/gain/96ed9c03-efde-453a-aed7-644a8e660ed1/"
+            },
+            {
+                nom: "MSI MAG 274CQF",
+                categorie: 'ecran gaming',
+                prix: 499,
+                image: "https://asset.msi.com/resize/image/global/product/product_1724123785b9c2d9a2fd962243a3ab77115ea53e1d.png62405b38c58fe0f07fcef2367d8a9ba1/600.png"
+            },
+            {
+                nom: "Gigabyte M32U",
+                categorie: 'ecran gaming',
+                prix: 399,
+                image: "https://www.maxframe.dz/gla-adminer/uploads/article/full/145283623_14-08-2024_838760.jpg"
+            },
+            {
+                nom: "Alienware AW2524H (ou AW2524HF)",
+                categorie: 'ecran gaming',
+                prix: 449,
+                badge: "4K",
+                image: "https://media.alienwarearena.com/media/2023/08/MicrosoftTeams-image--41-.png"
+            },
+            {
+                nom: "AOC AGON Pro AG246FK",
+                categorie: 'ecran gaming',
+                prix: 1299,
+                badge: "Premium",
+                image: "https://storage.aoc.com/assets/22281/AG246FK_Front_KV-large.png"
+            }
+        ];
+
+       // ========================================
+        // 🤖 CODE AUTOMATIQUE
+        // ========================================
+        function genererProduits() {
+            const container = document.getElementById('products-container');
+            const compteur = document.getElementById('product-count');
+            
+            compteur.textContent = produits.length;
+            
+            produits.forEach(produit => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                const badgeHTML = produit.badge ? `<div class="badge">${produit.badge}</div>` : '';
+                const prixAncienHTML = produit.prixAncien 
+                    ? `<span class="old-price">${produit.prixAncien}€</span>` 
+                    : '';
+                
+                card.innerHTML = `
+                    ${badgeHTML}
+                    <img src="${produit.image}" alt="${produit.nom}">
+                    <div class="product-info">
+                        <h3>${produit.nom}</h3>
+                        <p class="category">${produit.categorie}</p>
+                        <div class="price">
+                            ${prixAncienHTML}
+                            <span class="new-price">${produit.prix}€</span>
+                        </div>
+                        <button class="btn" onclick="event.stopPropagation(); addToCartQuick('${produit.nom.replace(/'/g, "\\'")}', '${produit.categorie}', ${produit.prix}, '${produit.image}', ${produit.prixAncien || 0}, '${produit.badge || ''}')">Ajouter au panier</button>
+                    </div>
+                `;
+                
+                // Rendre la carte cliquable
+                card.style.cursor = 'pointer';
+                card.onclick = function() {
+                    openProductDetail(produit);
+                };
+                
+                container.appendChild(card);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', genererProduits);
+
+        // Ouvrir la page de détails
+        function openProductDetail(produit) {
+            const url = `product-detail.html?nom=${encodeURIComponent(produit.nom)}&categorie=${encodeURIComponent(produit.categorie)}&prix=${produit.prix}&prixAncien=${produit.prixAncien || 0}&badge=${encodeURIComponent(produit.badge || '')}&image=${encodeURIComponent(produit.image)}`;
+            window.location.href = url;
+        }
+
+        // Ajouter rapidement au panier
+        function addToCartQuick(nom, categorie, prix, image, prixAncien, badge) {
+            const cartItem = {
+                nom: nom,
+                categorie: categorie,
+                prix: prix,
+                image: image,
+                prixAncien: prixAncien,
+                badge: badge,
+                quantite: 1,
+                total: prix
+            };
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingIndex = cart.findIndex(item => item.nom === nom);
+            
+            if (existingIndex !== -1) {
+                cart[existingIndex].quantite += 1;
+                cart[existingIndex].total = cart[existingIndex].prix * cart[existingIndex].quantite;
+            } else {
+                cart.push(cartItem);
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert('✓ Produit ajouté au panier !');
+        }
+    </script>
+</body>
+</html>

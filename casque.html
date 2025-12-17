@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casques - TechShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reset et Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0F172A;
+            --secondary-color: #1E293B;
+            --accent-color: #3B82F6;
+            --success-color: #10B981;
+            --text-white: #FFFFFF;
+            --text-gray: #64748B;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .menu a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+            padding: 8px 12px;
+        }
+
+        .menu a:hover {
+            color: var(--accent-color);
+        }
+
+        .menu a.active {
+            color: var(--accent-color);
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 8px;
+        }
+
+        /* Header */
+        .header {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--text-white) 0%, #93C5FD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #CBD5E1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Filtres */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: 'Poppins', sans-serif;
+            padding: 10px 24px;
+            background: var(--card-bg);
+            border: 2px solid #E2E8F0;
+            border-radius: 25px;
+            color: var(--primary-color);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: var(--text-white);
+            border-color: var(--accent-color);
+        }
+
+        /* Grid de produits */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        /* Carte produit */
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--success-color);
+            color: var(--text-white);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 5;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #F1F5F9;
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            min-height: 50px;
+        }
+
+        .category {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .old-price {
+            color: var(--text-gray);
+            text-decoration: line-through;
+            font-size: 0.9rem;
+        }
+
+        .new-price {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-color);
+            color: var(--text-white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--text-white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 80px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                display: none;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">TechShop</a>
+            <ul class="menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="souris.html">Souris</a></li>
+                <li><a href="clavier.html">Claviers</a></li>
+                <li><a href="casque.html" class="active">Casques</a></li>
+                <li><a href="ecran.html">Écrans</a></li>
+
+                <li><a href="accessoires.html">Accessoires</a></li>
+                <li class="nav-item">
+                    <a href="panier.html" class="nav-link cart-link">
+                        <span class="cart-icon">🛒</span>
+                     
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>🎧 Casques Audio Gaming & Premium</h1>
+        <p>Son immersif pour vos parties - <span id="product-count"></span> modèles disponibles</p>
+    </header>
+
+    <!-- Filtres -->
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active">Tous</button>
+        </div>
+
+        <!-- Grid de produits (généré automatiquement) -->
+        <div class="products-grid" id="products-container"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 TechShop - Tous droits réservés</p>
+    </footer>
+
+    <script>
+        // ========================================
+        // 🎯 MODIFIEZ VOS CASQUES ICI
+        // ========================================
+        const produits = [
+            {
+                nom: "HyperX Cloud III",
+                categorie: "Casque Gaming ",
+                prix: 129,
+                prixAncien: 199,
+                badge: "-35%",
+                image: "casque/hyperx-cloud-3.jpg"
+            },
+            {
+                nom: "Beyerdynamic DT 990 PRO",
+                categorie: "Casque Gaming",
+                prix: 99,
+                image: "casque/casque0.jpg"
+            },
+            {
+                nom: "SteelSeries Arctis Nova 7",
+                categorie: "Casque Gaming",
+                prix: 129,
+                image: "casque/casque1.png"
+            },
+            {
+                nom: "Logitech G Pro X",
+                categorie: "Casque Gaming",
+                prix: 179,
+                badge: "Best Seller",
+                image: "casque/casque2.png"
+            },
+            {
+                nom: "Razer BlackShark V2 Pro",
+                categorie: "Casque Gaming",
+                prix: 89,
+                image: "casque/casque3.png"
+            },
+            {
+                nom: "Razer Kraken V4 Pro",
+                categorie: "Casque Gaming",
+                prix: 209,
+                image: "casque/casque4.webp"
+            },
+            {
+                nom: "JBL Quantum 100JBL Quantum 100",
+                categorie: "Casque Gaming",
+                prix: 299,
+                badge: "Premium",
+                image: "casque/casque5.png"
+            },
+            {
+                nom: "Logitech G435 Lightspeed ",
+                categorie: "Casque Gaming",
+                prix: 99,
+                image: "casque/casque6.png"
+            },
+            {
+                nom: "Corsair HS60 Haptic",
+                categorie: "Casque Gaming",
+                prix: 149,
+                image: "casque/casque7.webp"
+            },
+            {
+                nom: "Turtle Beach Recon 70",
+                categorie: "Casque Gaming",
+                prix: 199,
+                prixAncien: 249,
+                badge: "-20%",
+                image: "casque/casque7.webp"
+            },
+            {
+                nom: "SteelSeries Arctis Nova 5",
+                categorie: "Casque Gaming",
+                prix: 139,
+                image: "casque/casque9.webp"
+            },
+            {
+                nom: "Logitech G935",
+                categorie: "Casque Gaming",
+                prix: 159,
+                image: "casque/casque10.png"
+            },
+            {
+                nom: "Razer Barracuda X",
+                categorie: "Casque Gaming",
+                prix: 189,
+                image: "casque/casque11.jfif"
+            },
+            {
+                nom: "Corsair HS65 Wireless",
+                categorie: "Casque Gaming",
+                prix: 79,
+                image: "casque/casque12.png"
+            },
+            {
+                nom: "ASUS TUF Gaming H3",
+                categorie: "Casque Gaming",
+                prix: 119,
+                badge: "Nouveau",
+                image: "casque/casque13.png"
+            },
+            {
+                nom: "SteelSeries Arctis 9X Wireless",
+                categorie: "Casque Gaming",
+                prix: 199,
+                image: "casque/casque14.png"
+            },
+            {
+                nom: "HyperX Cloud Alpha",
+                categorie: "Casque Gaming",
+                prix: 149,
+                image: "casque/casque15.webp"
+            },
+            {
+                nom: "Turtle Beach Stealth 700 Gen 2",
+                categorie: "Casque Gaming",
+                prix: 89,
+                image: "casque/casque16.webp"
+            },
+            {
+                nom: "Razer Kraken X",
+                categorie: "Casque Gaming",
+                prix: 229,
+                prixAncien: 299,
+                badge: "Promo",
+                image: "casque/casque17.png"
+            },
+            {
+                nom: "Logitech G Pro Wireless (casque)",
+                categorie: "Casque Gaming",
+                prix: 149,
+                image: "casque/casque18.webp"
+            },
+            {
+                nom: "SteelSeries Arctis Pro",
+                categorie: "Casque Gaming",
+                prix: 179,
+                image: "casque/casque19.png"
+            },
+            {
+                nom: "Corsair Void RGB Elite",
+                categorie: "Casque Gaming",
+                prix: 99,
+                image: "casque/casque20.png"
+            },
+            {
+                nom: "HyperX Cloud III",
+                categorie: "Casque Gaming",
+                prix: 119,
+                image: "casque/casque21.webp"
+            },
+            {
+                nom: "ASUS ROG Delta",
+                categorie: "Casque Gaming",
+                prix: 279,
+                image: "casque/casque22.png"
+            },
+            {
+                nom: "Logitech G432",
+                categorie: "Casque Gaming",
+                prix: 299,
+                image: "casque/casque23.webp"
+            },
+            {
+                nom: "sperit of gamer h70",
+                categorie: "Casque Gaming",
+                prix: 89,
+                badge: "Top",
+                image: "casque/casque24.jpg"
+            }
+        ];
+
+        // ========================================
+        // 🤖 CODE AUTOMATIQUE
+        // ========================================
+        function genererProduits() {
+            const container = document.getElementById('products-container');
+            const compteur = document.getElementById('product-count');
+            
+            compteur.textContent = produits.length;
+            
+            produits.forEach(produit => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                const badgeHTML = produit.badge ? `<div class="badge">${produit.badge}</div>` : '';
+                const prixAncienHTML = produit.prixAncien 
+                    ? `<span class="old-price">${produit.prixAncien}€</span>` 
+                    : '';
+                
+                card.innerHTML = `
+                    ${badgeHTML}
+                    <img src="${produit.image}" alt="${produit.nom}">
+                    <div class="product-info">
+                        <h3>${produit.nom}</h3>
+                        <p class="category">${produit.categorie}</p>
+                        <div class="price">
+                            ${prixAncienHTML}
+                            <span class="new-price">${produit.prix}€</span>
+                        </div>
+                        <button class="btn" onclick="event.stopPropagation(); addToCartQuick('${produit.nom.replace(/'/g, "\\'")}', '${produit.categorie}', ${produit.prix}, '${produit.image}', ${produit.prixAncien || 0}, '${produit.badge || ''}')">Ajouter au panier</button>
+                    </div>
+                `;
+                
+                // Rendre la carte cliquable
+                card.style.cursor = 'pointer';
+                card.onclick = function() {
+                    openProductDetail(produit);
+                };
+                
+                container.appendChild(card);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', genererProduits);
+
+        // Ouvrir la page de détails
+        function openProductDetail(produit) {
+            const url = `product-detail.html?nom=${encodeURIComponent(produit.nom)}&categorie=${encodeURIComponent(produit.categorie)}&prix=${produit.prix}&prixAncien=${produit.prixAncien || 0}&badge=${encodeURIComponent(produit.badge || '')}&image=${encodeURIComponent(produit.image)}`;
+            window.location.href = url;
+        }
+
+        // Ajouter rapidement au panier
+        function addToCartQuick(nom, categorie, prix, image, prixAncien, badge) {
+            const cartItem = {
+                nom: nom,
+                categorie: categorie,
+                prix: prix,
+                image: image,
+                prixAncien: prixAncien,
+                badge: badge,
+                quantite: 1,
+                total: prix
+            };
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingIndex = cart.findIndex(item => item.nom === nom);
+            
+            if (existingIndex !== -1) {
+                cart[existingIndex].quantite += 1;
+                cart[existingIndex].total = cart[existingIndex].prix * cart[existingIndex].quantite;
+            } else {
+                cart.push(cartItem);
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert('✓ Produit ajouté au panier !');
+        }
+    </script>
+</body>
+</html>
